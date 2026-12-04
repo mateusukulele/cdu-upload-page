@@ -241,6 +241,7 @@
     ? '/api/plantoes/aluno'
     : 'https://analises.clubedoukulele.com/api/plantoes/aluno';
   var idAluno = new URLSearchParams(location.search).get('cuser_id') || '';
+  var emailAluno = new URLSearchParams(location.search).get('cuser_email') || '';   // o servidor confere se id e e-mail são do mesmo aluno
   var dados = null;        // resposta do listar
   var aberto = '';         // id do plantão com formulário aberto
   var modo = '';           // 'confirmar' | 'editar'
@@ -315,7 +316,7 @@
   $('[data-tentar]').onclick = function () { $('#falha').hidden = true; $('#carregando').hidden = false; carregar(); };
 
   function chamar(action, extra) {
-    var corpo = Object.assign({ action: action, cuser_id: idAluno }, extra || {});
+    var corpo = Object.assign({ action: action, cuser_id: idAluno, cuser_email: emailAluno }, extra || {});
     // text/plain evita a pré-checagem de CORS; o Worker lê o JSON do mesmo jeito.
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(corpo) })
       .then(function (r) { return r.json(); });
@@ -372,7 +373,7 @@
     var google = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
       '&text=' + encodeURIComponent('Plantão ao vivo do Clube do Ukulele') + '&dates=' + z(ini) + '/' + z(ini + 3600000) +
       '&details=' + encodeURIComponent('Sala do Google Meet: ' + p.meetLink) + '&location=' + encodeURIComponent(p.meetLink);
-    var ics = API + '?ics=' + encodeURIComponent(p.id) + '&cuser_id=' + encodeURIComponent(idAluno);
+    var ics = API + '?ics=' + encodeURIComponent(p.id) + '&cuser_id=' + encodeURIComponent(idAluno) + '&cuser_email=' + encodeURIComponent(emailAluno);
     return '<div class="agenda">Adicionar à sua agenda: <a href="' + esc(google) + '" target="_blank" rel="noopener">Google Agenda</a> · <a href="' + esc(ics) + '" target="_blank" rel="noopener">outra agenda (iPhone, Outlook)</a></div>';
   }
 

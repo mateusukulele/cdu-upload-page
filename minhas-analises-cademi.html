@@ -163,6 +163,7 @@
 
   var p = new URLSearchParams(location.search);
   var idAluno = p.get("cuser_id") || "";
+  var emailAluno = p.get("cuser_email") || "";   // o Worker confere se id e e-mail são do mesmo aluno
 
   var listaEl = document.getElementById("an-lista");
   var pagEl = document.getElementById("an-pag");
@@ -306,7 +307,7 @@
 
   function carregar(){
     if(!idAluno){ mostraEstado("an-erro"); return; }
-    fetch(WORKER + "/analises?id=" + encodeURIComponent(idAluno))
+    fetch(WORKER + "/analises?id=" + encodeURIComponent(idAluno) + "&email=" + encodeURIComponent(emailAluno))
       .then(function(r){ return r.json(); })
       .then(function(d){
         if(!d || !d.ok){ mostraEstado("an-erro"); return; }
